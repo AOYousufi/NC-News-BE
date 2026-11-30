@@ -202,13 +202,16 @@ npm run migrate
 npm test
 ```
 
-For a local portfolio reset:
+For a local portfolio reset (destructive):
 
 ```bash
 npm run demo:reset
+npm run migrate
 ```
 
-Never run the destructive seed workflow against production.
+`demo:reset` drops and recreates both `nc_news` and `nc_news_test` before seeding development data. Back up any local data you need first. Run migrations afterwards to restore the current schema.
+
+Before running setup, seed or reset commands, verify that your PostgreSQL connection targets a disposable local database server. In particular, unset any inherited `DATABASE_URL` pointing to a remote database: it takes precedence over `PGDATABASE` in the application connection configuration, even outside production. Never run these destructive workflows against production.
 
 ## Production
 
