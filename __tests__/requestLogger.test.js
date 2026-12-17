@@ -44,6 +44,28 @@ describe("request logging privacy", () => {
     expect(rawLog).not.toContain("search=hello");
   });
 
+  test("correlates malformed JSON responses in the actual application", async () => {
+    const app = require("../app");
+    const response = await request(app)
+      .post("/api/articles")
+      .set("Content-Type", "application/json")
+      .set("X-Request-Id", "malformed-json-123")
+      .send('{"title":')
+      .expect(400);
+
+    expect(response.headers["x-request-id"]).toBe("malformed-json-123");
+    const entries = logSpy.mock.calls.map(([line]) => {
+      try { return JSON.parse(line); } catch { return null; }
+    });
+    expect(entries).toContainEqual(expect.objectContaining({
+      event: "http_request",
+      request_id: "malformed-json-123",
+      method: "POST",
+      path: "/api/articles",
+      status: 400,
+    }));
+  });
+
   test("preserves the request ID for correlation", async () => {
     const app = express();
     app.use(requestLogger);

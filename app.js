@@ -31,8 +31,8 @@ if (process.env.NODE_ENV === "production") {
 
 app.use(cors(corsOptions));
 app.use(securityHeaders);
-app.use(express.json({ limit: "100kb" }));
 app.use(requestLogger);
+app.use(express.json({ limit: "100kb" }));
 
 app.get("/healthz", health);
 app.get("/readyz", readiness);
