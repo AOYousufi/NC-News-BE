@@ -139,6 +139,8 @@ Authorship and ownership come from the authenticated token. The API never trusts
 
 `GET /api/articles` supports `topic`, `author`, `search`, `date_from`, `date_to`, `sort_by`, `order`, `limit` and `p`.
 
+Pagination is opt-in: without `limit` or `p`, the endpoint returns all matching articles. Supplying either enables pagination, with a default limit of 10 and page of 1. The maximum limit is 100. Page and limit must be positive integers; offsets outside JavaScript's safe integer range are rejected. The response includes `pagination` metadata (`total_count`, `page`, `limit`, `total_pages`, `has_previous`, `has_next`). A valid page beyond the last page returns an empty article list rather than a 404.
+
 ## Deletion semantics
 
 Article and comment deletion is intentionally non-destructive:
